@@ -1,0 +1,13 @@
+{
+  "valid_user": {
+    "name": "Mehedi Ratul",
+    "email1": "ratulqabbt",
+    "email2": "@gmail.com",
+    "phone": "880168655",
+    "password": "Test@12345"
+  },
+  "invalid_user": {
+    "email": "wrong11@mail.com",
+    "password": "wrong123"
+  }
+}
