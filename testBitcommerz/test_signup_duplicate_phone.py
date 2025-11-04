@@ -29,11 +29,7 @@ def test_duplicate_phone_error_message(browser):
     signup.register_user(random_name, random_email, duplicate_phone, data["password"])
     wait_time(3)
 
-    print(f"\n--- First Registration (Should Succeed) ---")
-    print(f"User Name: {random_name}")
-    print(f"User Email: {random_email}")
-    print(f"User Phone: {duplicate_phone}")
-    print(f"User Password: {data['password']}")
+    print(f"\n--- First Registration (Should Succeed) ---\n User Name: {random_name}\n User Email: {random_email}\n User Phone: {duplicate_phone}\n User Password: {data['password']}")
 
     # Verify first registration was successful
     assert data["name"] in signup.mouse_hover_on_user_name()
@@ -50,24 +46,19 @@ def test_duplicate_phone_error_message(browser):
     signup.open(f"{BASE_URL}/auth/register")
     wait_time(3)
 
-    print(f"\n--- Second Registration Attempt (Should Fail) ---")
-    print(f"User Name: {random_name2}")
-    print(f"User Email: {random_email2}")
-    print(f"User Phone: {duplicate_phone} (DUPLICATE)")
-    print(f"User Password: {data['password']}")
+    print(f"\n--- Second Registration Attempt (Should Fail) ---\n User Name: {random_name2}\n User Email: {random_email2}\n User Phone: {duplicate_phone} (DUPLICATE)\n User Password: {data['password']}")
 
     # Try to register with duplicate phone number
     signup.register_user(random_name2, random_email2, duplicate_phone, data["password"])
     wait_time(3)
 
     # Verify that error message is displayed
-    error_message = signup.get_error_message()
-    print(f"\n--- Error Message Check ---")
-    print(f"Error message displayed: {error_message}")
+    phone_error_message = signup.get_phone_error_message()
+    print(f"\n--- Error Message Check ---\n Error message displayed: {phone_error_message}")
 
     # Assert that the error message contains "Phone already exist"
-    assert signup.is_error_message_displayed("Phone already exist"), \
-        f"Expected error message 'Phone already exist' but got: {error_message}"
+    assert signup.is_phone_error_message_displayed("Phone already exist"), \
+        f"Expected error message 'Phone already exist' but got: {phone_error_message}"
 
     print("\nTest Passed! Error message 'Phone already exist' is displayed correctly.")
 

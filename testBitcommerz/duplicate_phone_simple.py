@@ -41,7 +41,7 @@ def test_duplicate_phone_simple(browser):
     wait_time(3)
 
     # Get and verify error message
-    error_message = signup.get_error_message()
+    error_message = signup.get_phone_error_message()
     print(f"\n--- Error Message Check ---")
     print(f"Error message displayed: {error_message}")
 

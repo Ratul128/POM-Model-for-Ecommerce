@@ -17,8 +17,10 @@ class Signup_page_bitcommerz(Base_page):
     user_name_locator =(By.CSS_SELECTOR,"#__next > div > div.top-bg-color.bottom-bg-color.top-text-color.bottom-text-color > div.Header1_Header__jytQU > div.Header1_HeaderTop__LNUrJ.header-top > div > div.Header1_right__Ag6_v > div.Header1_buttons__tmuK9 > div:nth-child(2) > div > button.Header_titleBtn__wDh9d")
 
     # Error message locators - trying multiple common patterns
-    error_message_locator = (By.XPATH, "//*[contains(text(), 'Phone already exist')]")
-    error_div_locator = (By.XPATH, "//div[contains(@class, 'error') or contains(@class, 'alert') or contains(@class, 'message')]")
+    phone_error_message_locator = (By.XPATH, '//*[@id="__next"]/div/main/div/div/form/p')
+    phone_error_div_locator = (By.XPATH, "//div[contains(@class, 'error') or contains(@class, 'alert') or contains(@class, 'message')]")
+
+    email_error_message_locator=(By.XPATH,'//*[@id="__next"]/div/main/div/div/form/p')
 
     def register_user(self,name,email,phone,password):
         '''#--------need to remove-------
@@ -43,29 +45,43 @@ class Signup_page_bitcommerz(Base_page):
         user_name=self.get_text(self.user_name_locator)
         return user_name
 
-    def get_error_message(self):
+    def get_phone_error_message(self):
         """Get error message displayed on the page"""
         try:
-            error_element = self.find(self.error_message_locator)
-            return error_element.text
+            phone_error_element = self.find(self.phone_error_message_locator)
+            return phone_error_element.text
         except TimeoutException:
             try:
                 # Try alternative locator
-                error_element = self.find(self.error_div_locator)
+                error_element = self.find(self.phone_error_div_locator)
                 return error_element.text
             except TimeoutException:
                 return None
 
-    def is_error_message_displayed(self, expected_message):
+    def is_phone_error_message_displayed(self, expected_message):
         """Check if specific error message is displayed"""
         try:
-            error_text = self.get_error_message()
+            error_text = self.get_phone_error_message()
             if error_text and expected_message.lower() in error_text.lower():
                 return True
             return False
         except:
             return False
 
+    def get_email_error_message(self):
+        """Get error message displayed on the page"""
+        email_error_element = self.find(self.email_error_message_locator)
+        return email_error_element.text
+
+    def is_email_error_message_displayed(self, expected_message):
+        """Check if specific error message is displayed"""
+        try:
+            error_text = self.get_email_error_message()
+            if error_text and expected_message.lower() in error_text.lower():
+                return True
+            return False
+        except:
+            return False
 
 '''if __name__=="__main__":
     obj=Signup_page_bitcommerz()
